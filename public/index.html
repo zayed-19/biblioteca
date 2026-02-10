@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>UPRA - Biblioteca Digital</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main>
+      <section id="auth-view" class="auth-view">
+        <article class="auth-card">
+          <div class="logo-circle">📖</div>
+          <h1>UPRA</h1>
+          <p>Biblioteca Digital da Universidade</p>
+
+          <div class="tabs">
+            <button id="tab-login" class="active" type="button">Login</button>
+            <button id="tab-register" type="button">Cadastro</button>
+          </div>
+
+          <form id="login-form" class="auth-form">
+            <label>
+              Email
+              <input type="email" name="email" placeholder="Digite seu e-mail" required />
+            </label>
+            <label>
+              Senha
+              <input type="password" name="password" placeholder="********" required />
+            </label>
+            <button type="submit" class="btn-primary">Entrar</button>
+          </form>
+
+          <form id="register-form" class="auth-form hidden">
+            <label>
+              Nome completo
+              <input type="text" name="fullName" placeholder="Digite seu nome" required />
+            </label>
+            <label>
+              Email
+              <input type="email" name="email" placeholder="Digite seu e-mail" required />
+            </label>
+            <label>
+              Senha
+              <input type="password" name="password" minlength="6" placeholder="Mínimo 6 caracteres" required />
+            </label>
+            <button type="submit" class="btn-primary">Cadastrar</button>
+          </form>
+        </article>
+      </section>
+
+      <section id="app-view" class="hidden">
+        <header class="topbar">
+          <div class="brand">
+            <div class="brand-icon">📖</div>
+            <div>
+              <h2>UPRA - Biblioteca Digital</h2>
+              <small>Universidade</small>
+            </div>
+          </div>
+          <div class="topbar-actions">
+            <span id="welcome-text"></span>
+            <button id="logout-btn" class="btn-muted" type="button">Sair</button>
+          </div>
+        </header>
+
+        <section id="dashboard-view" class="page-view">
+          <div class="quick-actions">
+            <button id="open-book-form" class="quick-card" type="button">
+              <span class="quick-icon green">➕</span>
+              <span>
+                <strong>Cadastrar Novo Livro</strong>
+                <small>Adicione livros ao acervo da biblioteca</small>
+              </span>
+            </button>
+            <button id="open-reservations" class="quick-card" type="button">
+              <span class="quick-icon blue">🔖</span>
+              <span>
+                <strong>Minhas Reservas</strong>
+                <small>Visualize e gerencie suas reservas</small>
+              </span>
+            </button>
+          </div>
+
+          <div class="section-head">
+            <h3>Categorias de Livros</h3>
+          </div>
+          <div id="categories-grid" class="categories-grid"></div>
+
+          <div class="section-head">
+            <h3>Livros disponíveis</h3>
+          </div>
+          <div id="books-list" class="books-grid"></div>
+        </section>
+
+        <section id="book-form-view" class="page-view hidden">
+          <div class="panel">
+            <div class="section-head between">
+              <h3>Cadastrar Novo Livro</h3>
+              <button id="back-dashboard-1" class="btn-muted" type="button">Voltar</button>
+            </div>
+
+            <form id="book-form" class="book-form">
+              <label>
+                Título do Livro *
+                <input type="text" name="title" placeholder="Digite o título do livro" required />
+              </label>
+
+              <div>
+                <div class="between author-header">
+                  <label>Autor(es) *</label>
+                  <button id="add-author" class="link-btn" type="button">+ Adicionar autor</button>
+                </div>
+                <div id="authors-list" class="author-list"></div>
+              </div>
+
+              <div class="grid-2">
+                <label>
+                  Categoria *
+                  <select id="book-category" name="categoryId" required></select>
+                </label>
+                <label>
+                  Ano de Publicação
+                  <input type="number" name="publicationYear" value="2026" min="1000" max="2999" required />
+                </label>
+              </div>
+
+              <label>
+                ISBN
+                <input type="text" name="isbn" placeholder="ISBN do livro" required />
+              </label>
+
+              <label>
+                URL da Capa (opcional)
+                <input type="url" name="coverUrl" placeholder="https://exemplo.com/capa.jpg" />
+              </label>
+
+              <label>
+                Descrição *
+                <textarea name="description" rows="6" placeholder="Descreva o livro..." required></textarea>
+              </label>
+
+              <div class="grid-2 actions">
+                <button id="cancel-book-form" class="btn-muted" type="button">Cancelar</button>
+                <button type="submit" class="btn-success">Cadastrar Livro</button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <section id="reservations-view" class="page-view hidden">
+          <div class="panel">
+            <div class="section-head between">
+              <h3>Minhas Reservas</h3>
+              <button id="back-dashboard-2" class="btn-muted" type="button">Voltar</button>
+            </div>
+            <div id="reservations-list" class="reservations-list"></div>
+          </div>
+        </section>
+      </section>
+
+      <p id="feedback" class="feedback"></p>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
